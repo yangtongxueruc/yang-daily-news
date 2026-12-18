@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-radius="soft">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>AI 日报晨报 · 2026年12月18日</title>
+<style>
+
+:root{
+  --bg:#0e1116; --bg-2:#141821; --surface:#171c26; --surface-2:#1d2430;
+  --border:#283041; --border-strong:#39445c; --ink:#f3f6fc; --muted:#9aa4b6;
+  --muted-2:#6e778c; --accent:#ff8a4c; --accent-2:#ffb37a;
+  --accent-soft:rgba(255,138,76,.14); --accent-line:rgba(255,138,76,.55);
+  --radius:14px; --radius-sm:10px; --maxw:1140px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.62;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:auto}
+.skip:focus{left:16px;top:12px;background:var(--accent);color:#1c1206;padding:9px 15px;
+  border-radius:9px;z-index:200;font-weight:700;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:96px 24px 66px;text-align:center;
+  border-bottom:1px solid var(--border)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(880px 380px at 50% -170px,var(--accent-soft),transparent 70%)}
+.hero .wrap{position:relative}
+.kicker{letter-spacing:.30em;font-size:12px;font-weight:700;color:var(--accent);
+  text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800;letter-spacing:-.02em;
+  margin:16px 0 10px;line-height:1.05}
+.hero .date-line{color:var(--muted);font-size:17px}
+.total-badge{display:inline-block;margin-top:24px;padding:13px 28px;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--border-strong);font-weight:800;font-size:18px}
+.total-badge b{color:var(--accent)}
+.window-label{margin-top:16px;color:var(--muted-2);font-size:13px}
+.hero .kicker,.hero h1,.hero .date-line,.hero .total-badge,.hero .window-label{
+  animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.05s}.hero .date-line{animation-delay:.11s}
+.hero .total-badge{animation-delay:.17s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:36px 0 6px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px 12px;text-align:center;transition:border-color .2s,transform .2s}
+.stat-card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.stat-num{font-size:30px;font-weight:800;color:var(--accent);letter-spacing:-.01em}
+.stat-label{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* Nav */
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:sticky;top:0;z-index:30;
+  padding:14px 0;margin-top:28px;background:rgba(14,17,22,.74);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border)}
+.nav-chip{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--surface);
+  color:var(--ink);border:1px solid var(--border);padding:9px 15px;border-radius:999px;font-size:14px;
+  transition:border-color .2s,transform .15s,color .2s}
+.nav-chip:hover{border-color:var(--accent);transform:translateY(-2px);color:#fff}
+.nav-chip:active{transform:translateY(0)}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.nav-chip b{color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* Sections */
+.section{margin:48px 0;scroll-margin-top:82px}
+.section-title{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;margin-bottom:22px;
+  letter-spacing:-.01em}
+.section-bar{width:6px;height:25px;border-radius:4px;background:var(--accent)}
+.section-count{font-size:14px;color:var(--muted);font-weight:600;
+  margin-left:2px;font-variant-numeric:tabular-nums}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(326px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;display:flex;flex-direction:column;gap:13px;
+  transition:border-color .2s,transform .2s,background .2s}
+.card:hover{background:var(--surface-2);border-color:var(--border-strong);transform:translateY(-2px)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-num{font-weight:800;color:var(--accent);font-size:14px;background:var(--accent-soft);
+  padding:3px 11px;border-radius:8px;font-variant-numeric:tabular-nums}
+.src-chip{font-size:12px;color:var(--muted);background:var(--bg-2);padding:5px 11px;border-radius:999px;
+  border:1px solid var(--border);max-width:68%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-title{font-size:18px;line-height:1.45;font-weight:700;letter-spacing:-.005em}
+.card-title a{color:var(--ink);text-decoration:none;background-image:linear-gradient(var(--accent),var(--accent));
+  background-size:0% 2px;background-position:0 100%;background-repeat:no-repeat;
+  transition:background-size .3s ease,color .2s}
+.card-title a:hover{color:#fff;background-size:100% 2px}
+.card-summary{color:var(--muted);font-size:14px;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;flex-wrap:wrap}
+.card-time{color:var(--muted-2)}
+.card-link{color:var(--accent);text-decoration:none;font-weight:700;white-space:nowrap;
+  background-image:linear-gradient(var(--accent-line),var(--accent-line));
+  background-size:0% 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .28s ease}
+.card-link:hover{background-size:100% 2px}
+
+/* Footer */
+.foot{margin-top:56px;padding:28px 0 8px;border-top:1px solid var(--border);color:var(--muted-2);
+  font-size:13px;text-align:center;line-height:1.7}
+.foot a{color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:980px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){
+  .wrap{padding:0 18px}
+  .hero{padding:72px 18px 52px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat-num{font-size:26px}
+  .card-grid{grid-template-columns:1fr;gap:14px}
+  .card{padding:18px}
+  .section-title{font-size:20px}
+  .nav{padding:12px 0}
+  .nav-chip{padding:8px 13px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">AI HOT · 每日晨报</div>
+      <h1>AI 日报仪表盘</h1>
+      <div class="date-line">2026年12月18日 · 星期五</div>
+      <div class="total-badge">今日共 <b>25</b> 条</div>
+      <div class="window-label">数据范围：过去 24 小时 · 数据源 AI HOT (aihot.virxact.com)</div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="nav" aria-label="版块导航">
+      <a class="nav-chip" href="#sec-0"><span class="nav-dot" aria-hidden="true"></span>模型发布/更新<b>4</b></a><a class="nav-chip" href="#sec-1"><span class="nav-dot" aria-hidden="true"></span>产品发布/更新<b>7</b></a><a class="nav-chip" href="#sec-2"><span class="nav-dot" aria-hidden="true"></span>行业动态<b>5</b></a><a class="nav-chip" href="#sec-3"><span class="nav-dot" aria-hidden="true"></span>论文研究<b>2</b></a><a class="nav-chip" href="#sec-4"><span class="nav-dot" aria-hidden="true"></span>技巧与观点<b>2</b></a><a class="nav-chip" href="#sec-5"><span class="nav-dot" aria-hidden="true"></span>🚗 自动驾驶<b>5</b></a>
+    </nav>
+
+    <div class="stats" role="list">
+      <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">模型发布/更新</div></div><div class="stat-card"><div class="stat-num">7</div><div class="stat-label">产品发布/更新</div></div><div class="stat-card"><div class="stat-num">5</div><div class="stat-label">行业动态</div></div><div class="stat-card"><div class="stat-num">2</div><div class="stat-label">论文研究</div></div><div class="stat-card"><div class="stat-num">2</div><div class="stat-label">技巧与观点</div></div><div class="stat-card"><div class="stat-num">5</div><div class="stat-label">🚗 自动驾驶</div></div>
+    </div>
+
+    <main id="main">
+    <section class="section" id="sec-0">
+  <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>模型发布/更新 <span class="section-count">4</span></h2>
+  <div class="card-grid"><article class="card">
+  <div class="card-head">
+    <span class="card-num">#1</span>
+    <span class="src-chip">Meta AI：Research Blog（网页）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/kx01o941ddigcat4ktxoam38c" target="_blank" rel="noopener noreferrer">Meta 发布语音到语音模型 Muse Realtime Voice 并开放开发者使用</a></h3>
+  <p class="card-summary">Meta 发布语音到语音模型 Muse Realtime Voice，用于驱动 AI 智能体的流畅对话，已接入 Muse 并通过 Meta Model API、LiveKit 和…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 15:00</span>
+    <a class="card-link" href="https://aihot.news/items/kx01o941ddigcat4ktxoam38c" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#2</span>
+    <span class="src-chip">Mistral AI：News（网页）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/bjcwenk1d25weuy0sk1948562" target="_blank" rel="noopener noreferrer">Mistral 发布 Mistral 5 Nano 与 Flash 预览版，与 NVIDIA 合作开源</a></h3>
+  <p class="card-summary">Mistral 宣布 Mistral 5 家族（NemoChonks）预览版：Nano 为 95B 参数（7B 激活），可在单张 NVIDIA Hopper GPU 上运行；Flash 为…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 20:00</span>
+    <a class="card-link" href="https://aihot.news/items/bjcwenk1d25weuy0sk1948562" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#3</span>
+    <span class="src-chip">Google Blog：AI（RSS）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/dfawksxjc0ywzao3smt4awwu5" target="_blank" rel="noopener noreferrer">Google DeepMind 发布开源多模态嵌入模型 EmbeddingGemma for Biomedicine</a></h3>
+  <p class="card-summary">Google DeepMind 发布开源轻量多模态嵌入模型 EmbeddingGemma for Biomedicine，面向医疗 AI 开发者，将医学影像、临床文本和单细…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 01:00</span>
+    <a class="card-link" href="https://aihot.news/items/dfawksxjc0ywzao3smt4awwu5" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#4</span>
+    <span class="src-chip">腾讯混元：Research（API）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/pj7w0v8repoo9z0p9d5oa9jw1" target="_blank" rel="noopener noreferrer">腾讯混元发布 Hy Image3.5 正式版图像生成与编辑模型</a></h3>
+  <p class="card-summary">腾讯混元发布 Hy Image3.5 正式版，相比 9 月的 preview 版提升了文生图与图生图的可控性、一致性和图像质量，新增视觉指代、透明…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月16日 10:03</span>
+    <a class="card-link" href="https://aihot.news/items/pj7w0v8repoo9z0p9d5oa9jw1" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article></div>
+</section><section class="section" id="sec-1">
+  <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>产品发布/更新 <span class="section-count">7</span></h2>
+  <div class="card-grid"><article class="card">
+  <div class="card-head">
+    <span class="card-num">#5</span>
+    <span class="src-chip">Claude 应用发布说明</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/pmlhuzml8a18udw528bxkzvg2" target="_blank" rel="noopener noreferrer">Claude Sheets 正式全量开放，新增连接刷新与动态场景功能</a></h3>
+  <p class="card-summary">Anthropic 宣布 Claude Sheets 正式开放（GA），面向包括 Free 在内的所有计划推出。用户在聊天中让 Claude 生成追踪表、预算或模…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 08:00</span>
+    <a class="card-link" href="https://aihot.news/items/pmlhuzml8a18udw528bxkzvg2" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#6</span>
+    <span class="src-chip">Thinking Machines Lab：News（网页）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/r3mkxwa60l7tzy94mmkxcytar" target="_blank" rel="noopener noreferrer">Thinking Machines Lab 发布实时交互模型 Inkling Interaction</a></h3>
+  <p class="card-summary">Thinking Machines Lab 开放 Inkling Interaction 供试用，该模型基于 Inkling 2 家族（约 410B 总参数、约 11.6B 激活参数），主…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 15:00</span>
+    <a class="card-link" href="https://aihot.news/items/r3mkxwa60l7tzy94mmkxcytar" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#7</span>
+    <span class="src-chip">Factory 研究 / 产品（RSS）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/n6v3xarvnu83c2ls1f7fvkutl" target="_blank" rel="noopener noreferrer">Factory 在 Workstreams 中推出自主多智能体研究功能 Autoresearch</a></h3>
+  <p class="card-summary">Factory 在 Workstreams 中推出 Autoresearch，一个面向自主多智能体研究的系统，通过 orchestrator 拆分任务、并行验证假设并管…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 08:00</span>
+    <a class="card-link" href="https://aihot.news/items/n6v3xarvnu83c2ls1f7fvkutl" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#8</span>
+    <span class="src-chip">Claude：Blog（网页）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/buzblxh3jw3608st729ylly7u" target="_blank" rel="noopener noreferrer">Claude 桌面端推出 quick write 语音输入 beta，并新增实时翻译和更多语音语言</a></h3>
+  <p class="card-summary">Anthropic 在 Claude 桌面应用推出 beta 版 quick write，用户按住快捷键即可在电脑上几乎所有应用或网站中说话代替打字，由 Cla…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 08:00</span>
+    <a class="card-link" href="https://aihot.news/items/buzblxh3jw3608st729ylly7u" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#9</span>
+    <span class="src-chip">Suno：Blog（网页）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/g6swewpgw7ej4hu4jhsbmwccm" target="_blank" rel="noopener noreferrer">Suno 发布 Spin 实时改歌功能，iOS 与 Android 端已可用</a></h3>
+  <p class="card-summary">Suno 发布新创作方式 Spin，用户可从预设情绪、流派或自己已有的歌曲出发，实时更换人声、节奏、歌词，像加配料一样叠加流派和乐…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月18日 05:05</span>
+    <a class="card-link" href="https://aihot.news/items/g6swewpgw7ej4hu4jhsbmwccm" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#10</span>
+    <span class="src-chip">Databricks：Blog（RSS）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/lozwftsrl31exd2s09yafklc1" target="_blank" rel="noopener noreferrer">Databricks 介绍 Omnigent 五项新功能如何驱动 700 多个软件工厂</a></h3>
+  <p class="card-summary">Databricks 介绍其软件工厂体系如何运行在开源 meta-harness Omnigent 上：已建 700 多个工厂，上个月合并 46,000 个 PR，其中可…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 14:25</span>
+    <a class="card-link" href="https://aihot.news/items/lozwftsrl31exd2s09yafklc1" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#11</span>
+    <span class="src-chip">Vercel AI 动态</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/dyukb1psc5lgjgcgnhrksafx2" target="_blank" rel="noopener noreferrer">Vercel AI Gateway 上线 Google Gemini Live 1 与 Gemini Live Duplex 1</a></h3>
+  <p class="card-summary">Vercel 宣布 Google 的 Gemini Live 1 和 Gemini Live Duplex 1 已在 AI Gateway 上线，两款均为实时音视频对话模型，支持超过 2…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月16日 08:00</span>
+    <a class="card-link" href="https://aihot.news/items/dyukb1psc5lgjgcgnhrksafx2" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article></div>
+</section><section class="section" id="sec-2">
+  <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>行业动态 <span class="section-count">5</span></h2>
+  <div class="card-grid"><article class="card">
+  <div class="card-head">
+    <span class="card-num">#12</span>
+    <span class="src-chip">TechCrunch：AI（RSS）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/xwq8fr25f0xg85saouk7kjzzx" target="_blank" rel="noopener noreferrer">美国参议院要求 Nvidia 董事会明年 1 月就芯片走私指控公开作证</a></h3>
+  <p class="card-summary">参议院银行委员会两党领导人致信要求 Nvidia 董事长 Harvey Jones 及国家安全委员会成员明年 1 月出席公开听证，就其先进 AI 芯片…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月18日 01:42</span>
+    <a class="card-link" href="https://aihot.news/items/xwq8fr25f0xg85saouk7kjzzx" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#13</span>
+    <span class="src-chip">X：Dario Amodei (@DarioAmodei)</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/cuyobrnr0tj0xwvixkqnaupvn" target="_blank" rel="noopener noreferrer">Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证 AI 生成的生物学猜想</a></h3>
+  <p class="card-summary">Anthropic 发布 Claude Conjectures 项目，其生命科学团队用 Claude 智能体从 DNA 等数据中挖出数万个候选发现，首批公开数百条猜…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月18日 04:13</span>
+    <a class="card-link" href="https://aihot.news/items/cuyobrnr0tj0xwvixkqnaupvn" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#14</span>
+    <span class="src-chip">The Decoder：AI News（RSS）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/txs8eb9is1enjhuvsg45gpuht" target="_blank" rel="noopener noreferrer">报告揭露经台湾向中国走私 12 亿美元被禁 Nvidia Blackwell Ultra 芯片的管道</a></h3>
+  <p class="card-summary">据 CBS News 审阅的外交电报，调查人员在 18 个月内记录了至少 12 亿美元芯片经台湾周边网络走私至中国，其中包括被全面禁运的 N…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 18:27</span>
+    <a class="card-link" href="https://aihot.news/items/txs8eb9is1enjhuvsg45gpuht" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#15</span>
+    <span class="src-chip">IT之家·人工智能</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/xqoqgfsws929v0tsa08ptujm6" target="_blank" rel="noopener noreferrer">Anthropic 数学家 Alpöge 借助 Claude 完成的 41 项猜想证明通过 Lean 独立验证，但因代码混淆遭数学界谴责</a></h3>
+  <p class="card-summary">MIT 数学家 Andrew Sutherland 独立验证了 Anthropic 数学家 Levent Alpöge 及匿名同事借助 Claude 完成的 41 项数学命题证明，涉…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 17:29</span>
+    <a class="card-link" href="https://aihot.news/items/xqoqgfsws929v0tsa08ptujm6" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#16</span>
+    <span class="src-chip">IT之家·人工智能</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/npy88u7u4bjnve9mkw5jipox6" target="_blank" rel="noopener noreferrer">OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现</a></h3>
+  <p class="card-summary">OpenAI 发布电脑操作 Agent Skydive（30 FPS 推流桌面、最快档比旧版快 26 倍、100 美元/月订阅）后不到 24 小时，社区用 Skydiv…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 09:28</span>
+    <a class="card-link" href="https://aihot.news/items/npy88u7u4bjnve9mkw5jipox6" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article></div>
+</section><section class="section" id="sec-3">
+  <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>论文研究 <span class="section-count">2</span></h2>
+  <div class="card-grid"><article class="card">
+  <div class="card-head">
+    <span class="card-num">#17</span>
+    <span class="src-chip">Stanford HAI News（网页）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/izveg77efjs6f5eczqyl6i12w" target="_blank" rel="noopener noreferrer">斯坦福研究调查1853名美国聊天机器人用户 发现收益与代价并存</a></h3>
+  <p class="card-summary">斯坦福主导的团队基于2026年11月对1853名ChatGPT、Claude、Gemini等聊天机器人用户的全国调查发布研究，估计超过5000万美国人省了…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 00:00</span>
+    <a class="card-link" href="https://aihot.news/items/izveg77efjs6f5eczqyl6i12w" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#18</span>
+    <span class="src-chip">Anthropic：Newsroom（网页）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/jdqlqh03jora0d8chn1na926q" target="_blank" rel="noopener noreferrer">Anthropic 发布 Claude Conjectures：Claude 智能体产出数百条生物学猜想并开放目录</a></h3>
+  <p class="card-summary">Anthropic 发布 Claude Conjectures，其分子生物学团队与数千个 Claude 智能体协作，从公开基因组与蛋白质数据中做出数万个候选发…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 00:00</span>
+    <a class="card-link" href="https://aihot.news/items/jdqlqh03jora0d8chn1na926q" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article></div>
+</section><section class="section" id="sec-4">
+  <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>技巧与观点 <span class="section-count">2</span></h2>
+  <div class="card-grid"><article class="card">
+  <div class="card-head">
+    <span class="card-num">#19</span>
+    <span class="src-chip">公众号：数字生命卡兹克</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/bn3fzoj4n12voxwsfkzn5mdjg" target="_blank" rel="noopener noreferrer">卡兹克分享用 GPT-6.3 Astra 配合 Blender 复原圆明园的完整工作流</a></h3>
+  <p class="card-summary">卡兹克完整分享其用 GPT-6.3 Astra 通过 3D 建模复原圆明园的工作流，此前相关视频在单视频号获得近千万播放并登上微博热搜第一…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月18日 08:03</span>
+    <a class="card-link" href="https://aihot.news/items/bn3fzoj4n12voxwsfkzn5mdjg" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#20</span>
+    <span class="src-chip">Claude：Blog（网页）</span>
+  </div>
+  <h3 class="card-title"><a href="https://aihot.news/items/pvf38dd8yh9rcon0193snydvz" target="_blank" rel="noopener noreferrer">Anthropic 总结六家团队评测新模型的四个最佳实践</a></h3>
+  <p class="card-summary">Anthropic 从交易公司、对冲基金、咨询公司和软件公司六家团队的实践中总结评测新模型的四个最佳实践：用真实工作构建评测、每个…</p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日 08:00</span>
+    <a class="card-link" href="https://aihot.news/items/pvf38dd8yh9rcon0193snydvz" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article></div>
+</section><section class="section" id="sec-5">
+  <h2 class="section-title"><span class="section-bar" aria-hidden="true"></span>🚗 自动驾驶 <span class="section-count">5</span></h2>
+  <div class="card-grid"><article class="card">
+  <div class="card-head">
+    <span class="card-num">#21</span>
+    <span class="src-chip">腾讯新闻</span>
+  </div>
+  <h3 class="card-title"><a href="https://news.qq.com/rain/a/20261216A08WNA00" target="_blank" rel="noopener noreferrer">智驾商业化驶入分岔口：特斯拉FSD欧洲推进，中国车企探索收费边界</a></h3>
+  <p class="card-summary"></p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月16日（自动驾驶）</span>
+    <a class="card-link" href="https://news.qq.com/rain/a/20261216A08WNA00" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#22</span>
+    <span class="src-chip">山东财经网</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.sdenews.cn/html/2026/12/14/552533.shtml" target="_blank" rel="noopener noreferrer">特斯拉启动北美假日更新，同步推送 FSD V15.1.1 及 Grok</a></h3>
+  <p class="card-summary"></p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月14日（自动驾驶）</span>
+    <a class="card-link" href="https://www.sdenews.cn/html/2026/12/14/552533.shtml" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#23</span>
+    <span class="src-chip">IT之家</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.ithome.com/1/043/448.htm" target="_blank" rel="noopener noreferrer">谷歌 Waymo 无人驾驶里程达 5.46 亿公里，重伤事故较人类低 95%</a></h3>
+  <p class="card-summary"></p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日（自动驾驶）</span>
+    <a class="card-link" href="https://www.ithome.com/1/043/448.htm" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#24</span>
+    <span class="src-chip">新浪财经</span>
+  </div>
+  <h3 class="card-title"><a href="https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-17/doc-inkekxkf7372013.shtml" target="_blank" rel="noopener noreferrer">优步结束创纪录九连跌：自动驾驶竞争加剧，增长前景仍承压</a></h3>
+  <p class="card-summary"></p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月17日（自动驾驶）</span>
+    <a class="card-link" href="https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-17/doc-inkekxkf7372013.shtml" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article><article class="card">
+  <div class="card-head">
+    <span class="card-num">#25</span>
+    <span class="src-chip">中国经济网</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261212_3328041.shtml" target="_blank" rel="noopener noreferrer">自动驾驶新能源汽车将规模应用（解码“十五五”专项规划）</a></h3>
+  <p class="card-summary"></p>
+  <div class="card-foot">
+    <span class="card-time">🕒 2026年12月12日（自动驾驶）</span>
+    <a class="card-link" href="https://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261212_3328041.shtml" target="_blank" rel="noopener noreferrer">阅读原文 →</a>
+  </div>
+</article></div>
+</section>
+    </main>
+
+    <footer class="foot">
+      <p>总条数：25 条 ｜ 数据来源：AI HOT（2026-12-18 日报，公开 v1 API）；自动驾驶版块为 WebSearch 抓取的真实新闻</p>
+      <p>由 WorkBuddy 自动生成 · 内容版权归原作者所有 · 摘要经 AI 整理，详见<a href="https://aihot.virxact.com/daily/2026-12-18" target="_blank" rel="noopener noreferrer">原文</a></p>
+    </footer>
+  </div>
+</body>
+</html>
